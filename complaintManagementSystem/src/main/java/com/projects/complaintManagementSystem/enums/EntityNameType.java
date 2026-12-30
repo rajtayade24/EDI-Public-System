@@ -1,0 +1,8 @@
+package com.projects.complaintManagementSystem.enums;
+
+public enum EntityNameType {
+    COMPLAINT,
+    USER,
+    AI_ANALYSIS,
+    COMPLAINT_STATUS_HISTORY, COMPLAINT_ASSIGNMENT, COMPLAINT_FILE, EMAIL_OTP, OCR, COMPUTER_VISION, NOTIFICATION, DEPARTMENT
+}

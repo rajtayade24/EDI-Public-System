@@ -1,0 +1,9 @@
+flask
+scikit-learn
+pandas
+joblib
+pillow
+imagehash
+transformers
+torch
+numpy

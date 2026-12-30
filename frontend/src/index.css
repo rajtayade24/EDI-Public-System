@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core portal surfaces & typography */
+    --background: 210 25% 97%;
+    --foreground: 220 35% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 35% 12%;
+    --surface-subtle: 210 24% 95%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 35% 12%;
+
+    /* Official deep navy & secondary institutional blue */
+    --primary: 218 68% 24%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary-blue: 214 58% 36%;
+    --secondary-blue-foreground: 0 0% 100%;
+
+    --secondary: 212 26% 93%;
+    --secondary-foreground: 218 50% 18%;
+
+    --muted: 210 22% 94%;
+    --muted-foreground: 215 18% 38%;
+
+    --accent: 213 38% 93%;
+    --accent-foreground: 218 55% 18%;
+
+    /* Restrained saffron accent for trim & callouts */
+    --saffron: 25 88% 46%;
+    --saffron-foreground: 0 0% 100%;
+
+    /* Semantic status tokens (high-contrast, formal) */
+    --success: 145 64% 28%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 88% 38%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --info: 214 68% 38%;
+    --info-foreground: 0 0% 100%;
+
+    /* Borders, inputs, focus ring */
+    --border: 214 20% 84%;
+    --input: 214 20% 76%;
+    --ring: 218 68% 32%;
+
+    /* Data visualization tokens */
+    --chart-1: 218 68% 28%;
+    --chart-2: 145 64% 32%;
+    --chart-3: 214 58% 44%;
+    --chart-4: 28 82% 46%;
+    --chart-5: 0 65% 48%;
+
+    /* Controlled 8px panel radius (6px md controls, 4px sm badges) */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 220 30% 10%;
+    --foreground: 210 25% 96%;
+
+    --card: 220 26% 14%;
+    --card-foreground: 210 25% 96%;
+    --surface-subtle: 220 24% 18%;
+
+    --popover: 220 26% 14%;
+    --popover-foreground: 210 25% 96%;
+
+    --primary: 214 76% 56%;
+    --primary-foreground: 220 40% 10%;
+
+    --secondary-blue: 214 68% 48%;
+    --secondary-blue-foreground: 0 0% 100%;
+
+    --secondary: 220 24% 20%;
+    --secondary-foreground: 210 25% 94%;
+
+    --muted: 220 24% 19%;
+    --muted-foreground: 214 16% 70%;
+
+    --accent: 220 24% 21%;
+    --accent-foreground: 210 25% 96%;
+
+    --saffron: 28 90% 56%;
+    --saffron-foreground: 220 40% 10%;
+
+    --success: 145 58% 44%;
+    --success-foreground: 220 40% 10%;
+
+    --warning: 35 90% 54%;
+    --warning-foreground: 220 40% 10%;
+
+    --destructive: 0 72% 54%;
+    --destructive-foreground: 0 0% 100%;
+
+    --info: 212 78% 58%;
+    --info-foreground: 220 40% 10%;
+
+    --border: 220 22% 24%;
+    --input: 220 22% 28%;
+    --ring: 214 76% 58%;
+
+    --chart-1: 214 76% 56%;
+    --chart-2: 145 58% 48%;
+    --chart-3: 205 68% 56%;
+    --chart-4: 32 88% 56%;
+    --chart-5: 0 72% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground)) transparent;
+  }
+
+  body {
+    @apply bg-background font-sans text-base leading-relaxed text-foreground antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight text-foreground;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  .bg-primary :where(a, button):focus-visible {
+    outline: 2px solid hsl(var(--primary-foreground));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  ::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  .portal-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .portal-surface {
+    @apply rounded-lg border border-border bg-card text-card-foreground shadow-xs;
+  }
+
+  .portal-heading-1 {
+    @apply text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl;
+  }
+
+  .portal-heading-2 {
+    @apply text-xl font-semibold leading-snug tracking-tight text-foreground sm:text-2xl;
+  }
+
+  .portal-heading-3 {
+    @apply text-base font-semibold leading-snug text-foreground sm:text-lg;
+  }
+
+  .portal-body {
+    @apply text-sm leading-6 text-foreground sm:text-base sm:leading-7;
+  }
+
+  .portal-small {
+    @apply text-xs leading-5 text-muted-foreground sm:text-sm;
+  }
+}

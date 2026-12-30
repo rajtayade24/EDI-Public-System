@@ -1,0 +1,7 @@
+water
+roads
+sanitation
+education
+electricity
+health
+other
